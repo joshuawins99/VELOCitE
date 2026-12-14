@@ -325,6 +325,24 @@ class FPGAInterface:
 
         return sorted(set(funcs + blocks))
 
+    def module_names_idx(self):
+        blocks = []
+
+        # Instance-level
+        for name, obj in self.__dict__.items():
+            if isinstance(obj, CompactRegisterBlock):
+                blocks.append((name, obj))
+
+        # Class-level
+        for name, obj in vars(type(self)).items():
+            if isinstance(obj, CompactRegisterBlock):
+                blocks.append((name, obj))
+
+        blocks.reverse()
+
+        # Return only the names
+        return [name for name, _ in blocks]
+
     def list_blocks(self):
         # Look at both instance and class attributes
         blocks = []
